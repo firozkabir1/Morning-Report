@@ -1,28 +1,22 @@
 # BATB Morning Report Generator
 
-A lightweight, responsive, browser-based report generator based on the supplied screenshots.
+A responsive daily report generator for BATB-style morning reports.
 
 ## Features
-- Daily headcount and module status inputs
-- FG Shipment zones and editable sub-destinations
-- Automatic truck totals and live report preview
-- Export report as a Word-compatible `.doc` file
-- Copy report text
-- Mobile-friendly layout
-- No backend or database required; data remains in the user's browser session
+- BATB-style branded header and Word report header
+- Daily workforce and module status inputs (no Arrived from DF field)
+- Four fixed FG shipment zones: Savar Factory, Tejgaon WH, Ashulia WH, LMS WH
+- Searchable destination suggestions with the ability to type a new destination
+- Automatic zone totals and overall FG shipment total
+- Report wording in the requested format, including `Out 38x Trucks (Ashulia 25x Trucks & Tejgaon 13x Trucks)` and `Nil.` for empty zones
+- Live preview, copy report text, and Word-compatible download
+- Sticky Generate button and desktop sticky preview
 
 ## Run locally
 Open `index.html` in a modern browser.
 
-## Publish on GitHub and Vercel
-1. Create a GitHub account at https://github.com if you do not have one.
-2. Create a new **public** repository named `batb-morning-report-generator`.
-3. Upload `index.html`, `style.css`, `app.js`, `README.md`, and `vercel.json` to the repository root.
-4. Sign in to https://vercel.com using GitHub.
-5. Select **Add New → Project**, import `batb-morning-report-generator`.
-6. Keep Framework Preset as **Other**. Leave Build Command and Output Directory empty (or set Output Directory to `.`).
-7. Click **Deploy**. Vercel will provide a live website URL.
-8. Later, push updated files to the same GitHub repository; Vercel automatically redeploys.
+## Deploy with GitHub and Vercel
+Upload `index.html`, `style.css`, `app.js`, `README.md`, and `vercel.json` to the repository root. In Vercel, import the GitHub repository, select Framework Preset `Other`, leave Build Command and Install Command empty, set Output Directory to `.`, and deploy. Future commits to the connected branch trigger redeployment.
 
-## Important
-This starter version is a static front-end. It does not yet save historical reports to Google Sheets or a database, and it does not include user login or access permissions. Add those only if required and approved for your workplace.
+## Note
+The BATB mark in this starter is a text-based placeholder for visual branding, not an official corporate logo asset. Replace it with an approved logo file only if you are authorized to use that asset. This version does not store report history in a database.
