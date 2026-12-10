@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BATB Morning Report Generator">
+  <title>BATB Morning Report Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="eyebrow">BATB • SURVEILLANCE</div><h1>Report Generator</h1></div>
+    <span class="status"><i></i> Ready</span>
+  </header>
+
+  <main class="layout">
+    <section class="panel form-panel">
+      <div class="section-heading"><div><p class="eyebrow">DAILY REPORT</p><h2>Morning Report</h2></div></div>
+      <label class="field">Date<input id="reportDate" type="date"></label>
+
+      <div class="form-grid">
+        <label class="field">BATB Management<input id="management" type="number" min="0" value="0"></label>
+        <label class="field">BATB Employee<input id="employee" type="number" min="0" value="0"></label>
+        <label class="field">Vendor / Contractual<input id="vendor" type="number" min="0" value="0"></label>
+        <label class="field">Foreigner Status<input id="foreigner" type="number" min="0" value="0"></label>
+      </div>
+
+      <div class="subheading"><h3>Module Status</h3><span class="hint">Enter module counts</span></div>
+      <div class="form-grid three">
+        <label class="field">Active<input id="active" type="number" min="0" value="0"></label>
+        <label class="field">Inactive<input id="inactive" type="number" min="0" value="0"></label>
+        <label class="field">Installing<input id="installing" type="number" min="0" value="0"></label>
+        <label class="field">Arrived from DF<input id="arrived" type="number" min="0" value="0"></label>
+        <label class="field">DF Total<input id="dfTotal" type="number" min="0" value="0"></label>
+      </div>
+
+      <div class="subheading"><h3>FG Shipment</h3><span class="hint">Add truck destinations by zone</span></div>
+      <div id="zones" class="zones"></div>
+      <button class="secondary" id="addZone" type="button">＋ Add another zone</button>
+
+      <div class="actions">
+        <button class="primary" id="downloadBtn" type="button">Download Word Report</button>
+        <button class="secondary" id="resetBtn" type="button">Reset form</button>
+      </div>
+      <p class="footnote">Your entries stay in this browser only. No data is sent to a server.</p>
+    </section>
+
+    <aside class="panel preview-panel">
+      <div class="section-heading"><div><p class="eyebrow">LIVE OUTPUT</p><h2>Report Preview</h2></div><span class="live">LIVE</span></div>
+      <pre id="preview" aria-live="polite"></pre>
+      <button class="secondary copy-btn" id="copyBtn" type="button">Copy report text</button>
+    </aside>
+  </main>
+  <footer>BATB Morning Report Generator • Private daily reporting tool</footer>
+  <script src="app.js"></script>
+</body>
+</html>
