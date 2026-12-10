@@ -126,6 +126,14 @@ function addFixedZone(name, index) {
 }
 
 function num(id) { return Math.max(0, Number($(id).value) || 0); }
+function localDateISO() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
 function dateText() {
   const value = $("reportDate").value;
   if (!value) return "Not selected";
@@ -209,12 +217,12 @@ $("copyBtn").addEventListener("click", async () => {
 });
 $("resetBtn").addEventListener("click", () => {
   numberIds.forEach(id => $(id).value = "");
-  $("reportDate").value = new Date().toISOString().slice(0, 10);
+  $("reportDate").value = localDateISO();
   $("zones").innerHTML = "";
   fixedZones.forEach(addFixedZone);
   updatePreview();
 });
 
-$("reportDate").value = new Date().toISOString().slice(0, 10);
+$("reportDate").value = localDateISO();
 fixedZones.forEach(addFixedZone);
 updatePreview();
