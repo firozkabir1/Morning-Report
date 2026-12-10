@@ -1,45 +1,71 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="BATB Morning Report Generator"><title>BATB Morning Report Generator</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BATB Morning Report">
+  <title>Morning Report</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><div class="brand-mark">BATB</div><div><div class="eyebrow">BRITISH AMERICAN TOBACCO BANGLADESH</div><h1>Morning Report Generator</h1><div class="brand-sub">SURVEILLANCE • DAILY OPERATIONS</div></div></div>
-  <span class="status"><i></i> Ready</span>
+  <div class="brand">
+    <div class="brand-mark" aria-label="BATB">BATB</div>
+    <div class="brand-copy">
+      <div class="eyebrow">BRITISH AMERICAN TOBACCO BANGLADESH</div>
+      <h1>Morning Report</h1>
+      <div class="brand-sub">SURVEILLANCE • DAILY OPERATIONS</div>
+    </div>
+  </div>
+  <div class="moving-indicator" aria-label="BATB indicator"><span>BATB</span><i></i></div>
 </header>
+
 <main class="layout">
-<section class="panel form-panel">
-  <div class="section-heading"><div><p class="eyebrow">DAILY REPORT</p><h2>Report Information</h2></div></div>
-  <label class="field">Report Date<input id="reportDate" type="date"></label>
-  <div class="form-grid">
-    <label class="field">BATB Management<input id="management" type="number" min="0" step="1" placeholder="0"></label>
-    <label class="field">BATB Employee<input id="employee" type="number" min="0" step="1" placeholder="0"></label>
-    <label class="field">Vendor / Contractual<input id="vendor" type="number" min="0" step="1" placeholder="0"></label>
-    <label class="field">Foreigner Status<input id="foreigner" type="number" min="0" step="1" placeholder="0"></label>
-  </div>
-  <div class="subheading"><h3>Module Status</h3><span class="hint">Enter module counts</span></div>
-  <div class="form-grid three">
-    <label class="field">Active<input id="active" type="number" min="0" step="1" placeholder="0"></label>
-    <label class="field">Inactive<input id="inactive" type="number" min="0" step="1" placeholder="0"></label>
-    <label class="field">Module Installing<input id="installing" type="number" min="0" step="1" placeholder="0"></label>
-  </div>
-  <div class="subheading"><h3>FG Shipment</h3><span class="hint">Fixed zones • Add destinations</span></div>
-  <div id="zones" class="zones"></div>
-  <div class="actions"><button class="secondary" id="resetBtn" type="button">Reset Form</button></div>
-  <p class="footnote">Entries are processed in your browser. No report data is sent to a server.</p>
-</section>
-<aside class="panel preview-panel">
-  <div class="section-heading"><div><p class="eyebrow">LIVE OUTPUT</p><h2>Report Preview</h2></div><span class="live">LIVE</span></div>
-  <div class="preview-brand"><div class="brand-mark small">BATB</div><div><strong>BRITISH AMERICAN TOBACCO BANGLADESH</strong><span>Morning Report</span></div></div>
-  <pre id="preview" aria-live="polite"></pre>
-  <button class="secondary copy-btn" id="copyBtn" type="button">Copy Report Text</button>
-</aside>
+  <section class="panel form-panel">
+    <div class="section-heading"><div><p class="eyebrow">DAILY REPORT</p><h2>Report Information</h2></div></div>
+    <label class="field">Report Date<input id="reportDate" type="date"></label>
+    <div class="form-grid">
+      <label class="field">BATB Management<input id="management" type="number" min="0" step="1" placeholder="0"></label>
+      <label class="field">BATB Employee<input id="employee" type="number" min="0" step="1" placeholder="0"></label>
+      <label class="field">Vendor / Contractual<input id="vendor" type="number" min="0" step="1" placeholder="0"></label>
+      <label class="field">Foreigner Status<input id="foreigner" type="number" min="0" step="1" placeholder="0"></label>
+    </div>
+
+    <div class="subheading"><h3>Module Status</h3><span class="hint">Enter module counts</span></div>
+    <div class="form-grid three">
+      <label class="field">Active<input id="active" type="number" min="0" step="1" placeholder="0"></label>
+      <label class="field">Inactive<input id="inactive" type="number" min="0" step="1" placeholder="0"></label>
+      <label class="field">Module Installing<input id="installing" type="number" min="0" step="1" placeholder="0"></label>
+    </div>
+
+    <div class="subheading"><h3>FG Shipment</h3><span class="hint">Select a zone and add destinations</span></div>
+    <div id="zones" class="zones"></div>
+    <div class="actions"><button class="secondary" id="resetBtn" type="button">Reset Form</button></div>
+    <p class="footnote">Entries are processed in your browser. No report data is sent to a server.</p>
+  </section>
+
+  <aside class="panel preview-panel">
+    <div class="section-heading"><div><p class="eyebrow">LIVE OUTPUT</p><h2>Report Preview</h2></div><span class="live">LIVE</span></div>
+    <pre id="preview" aria-live="polite"></pre>
+    <button class="secondary copy-btn" id="copyBtn" type="button">Copy Report Text</button>
+  </aside>
 </main>
-<div class="sticky-generate"><button class="primary" id="generateBtn" type="button">Generate &amp; Download Word Report</button></div>
-<footer>BATB Morning Report Generator • Daily reporting tool</footer>
-<datalist id="destinationOptions"><option value="Ashulia"></option><option value="Bhairab"></option><option value="Bogura"></option><option value="Chattogram"></option><option value="Cumilla"></option><option value="Daudkandi"></option><option value="Dhaka"></option><option value="Dinajpur"></option><option value="Gulshan"></option><option value="Jamalpur"></option><option value="Jashore"></option><option value="Jurain"></option><option value="Keraniganj"></option><option value="Kishoreganj"></option><option value="Khulna"></option><option value="Mawna"></option><option value="Mirpur"></option><option value="Moghbazar"></option><option value="Mohammadpur"></option><option value="Moulvibazar"></option><option value="Mymensingh"></option><option value="Narayanganj"></option><option value="New Market"></option><option value="Rajshahi"></option><option value="Rangpur"></option><option value="Savar"></option><option value="Sylhet"></option><option value="Tejgaon"></option><option value="Tongi"></option></datalist>
+
+<div class="sticky-generate"><button class="primary" id="generateBtn" type="button">Download Word Report</button></div>
+<footer>BATB • Surveillance &amp; Security Department</footer>
+
+<datalist id="destinationOptions">
+  <option value="Ashulia"></option><option value="Bhairab"></option><option value="Bogura"></option>
+  <option value="Chattogram"></option><option value="Cumilla"></option><option value="Daudkandi"></option>
+  <option value="Dhaka"></option><option value="Dinajpur"></option><option value="Gulshan"></option>
+  <option value="Jamalpur"></option><option value="Jashore"></option><option value="Jurain"></option>
+  <option value="Keraniganj"></option><option value="Kishoreganj"></option><option value="Khulna"></option>
+  <option value="Mawna"></option><option value="Mirpur"></option><option value="Moghbazar"></option>
+  <option value="Mohammadpur"></option><option value="Moulvibazar"></option><option value="Mymensingh"></option>
+  <option value="Narayanganj"></option><option value="New Market"></option><option value="Rajshahi"></option>
+  <option value="Rangpur"></option><option value="Savar"></option><option value="Sylhet"></option>
+  <option value="Tejgaon"></option><option value="Tongi"></option>
+</datalist>
 <script src="app.js"></script>
-</body></html>
+</body>
+</html>
